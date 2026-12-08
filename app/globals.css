@@ -658,3 +658,30 @@ a {
     height: 260px;
   }
 }
+
+.site-footer__business {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid #344658;
+  color: #aab6c4;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.site-footer__business p {
+  margin: 0;
+}
+.site-footer__business p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.site-footer__business strong {
+  color: #e8eef5;
+  font-weight: 650;
+}
+@media (max-width: 600px) {
+  .site-footer__business p:first-child {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
