@@ -1,45 +1,76 @@
-import Image from 'next/image';
+import {
+  ArrowDown,
+  ArrowRight,
+  Network,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 
-export default function Home() {
+const values = [
+  { label: 'PEOPLE', Icon: Users },
+  { label: 'CONNECTION', Icon: Network },
+  { label: 'GROWTH', Icon: TrendingUp },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{' '}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{' '}
-            file.
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero__shade" />
+        <div className="container hero__content">
+          <p className="eyebrow hero__eyebrow">INTERLAB</p>
+          <h1 id="hero-title">
+            더 나은 커리어는,
+            <br />더 나은 관계에서 시작됩니다.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{' '}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{' '}
-            or the{' '}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{' '}
-            center.
+          <p className="hero__description">
+            개인의 성장부터 조직의 변화까지.
+            <br />
+            인터랩은 소통과 관계를 기반으로 지속 가능한 성장을 설계합니다.
           </p>
+          <a className="discover-link" href="#values">
+            <span className="discover-link__icon">
+              <ArrowDown size={22} />
+            </span>
+            <span>더 알아보기</span>
+            <span className="discover-link__line" />
+          </a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row"></div>
-      </main>
-    </div>
+      </section>
+
+      <section className="values-section" id="values">
+        <div className="container values-section__inner">
+          <div className="values-copy">
+            <span className="short-rule" />
+            <h2>INTERLAB의 가치</h2>
+            <p>
+              성장의 기회가 더 많은 사회에서
+              <br />더 나은 관계로 연결되는 경험을 만듭니다.
+            </p>
+          </div>
+          <div className="values-list">
+            {values.map(({ label, Icon }) => (
+              <div className="value-item" key={label}>
+                <span className="value-item__icon">
+                  <Icon size={42} strokeWidth={1.35} />
+                </span>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="intro-section">
+        <div className="container intro-section__inner">
+          <p className="eyebrow">GROW TOGETHER</p>
+          <h2>사람과 조직의 가능성을 연결합니다.</h2>
+          <p>전문가와 함께 더 나은 내일을 설계하는 여정을 시작해 보세요.</p>
+          <a className="button button--light" href="/about">
+            인터랩 알아보기 <ArrowRight size={17} />
+          </a>
+        </div>
+      </section>
+    </>
   );
 }
