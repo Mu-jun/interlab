@@ -103,13 +103,12 @@ a {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: #dce7f2
-    url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85')
-    center 48% / cover no-repeat;
+  background: #dce7f2 url('/images/home_hero.webp') center 48% / cover
+    no-repeat;
 }
 /* Replace the URL below with your licensed hero image in /public/images. */
 .hero {
-  background-image: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85');
+  background-image: url('/images/home_hero.webp');
 }
 .hero__shade {
   position: absolute;
@@ -348,7 +347,7 @@ a {
   }
   .hero {
     min-height: 720px;
-    background-position: 62% center;
+    background-position: 70% center;
   }
   .hero__shade {
     background: linear-gradient(
