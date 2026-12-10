@@ -1,3 +1,4 @@
+import { HeroVideo } from '@/components/hero_video';
 import {
   ArrowDown,
   ArrowRight,
@@ -16,6 +17,7 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
+        <HeroVideo src="/videos/home_hero.mp4" poster="/images/home_hero.webp" />
         <div className="hero__shade" />
         <div className="container hero__content">
           <p className="eyebrow hero__eyebrow">INTERLAB</p>
