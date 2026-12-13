@@ -5,7 +5,7 @@ const experts = [
     career: '前 삼성전자 인사팀장',
     details: ['조직문화와 리더십 전략 전문가', '전 경력사 시대HRD센터 팀장'],
     image:
-      'https://images.pexels.com/photos/16963942/pexels-photo-16963942.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=900&h=620',
+      'https://images.pexels.com/photos/16963942/pexels-photo-16963942.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.21&fp-z=1.75&w=900&h=620',
   },
   {
     name: '이수연',
@@ -13,7 +13,7 @@ const experts = [
     career: '前 LG그룹 HR 담당',
     details: ['커리어 개발 및 경력 설계 전문가', '전 LG전자 인사기획팀 근무'],
     image:
-      'https://images.pexels.com/photos/26728093/pexels-photo-26728093.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=900&h=620',
+      'https://images.pexels.com/photos/26728097/pexels-photo-26728097.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.26&fp-z=1.4&w=900&h=620',
   },
   {
     name: '박지민',
@@ -21,7 +21,7 @@ const experts = [
     career: '前 네이버 인사팀',
     details: ['리더십과 팀 빌딩 전문가', '前 네이버 인사팀 리더'],
     image:
-      'https://images.pexels.com/photos/31268612/pexels-photo-31268612.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=900&h=620',
+      'https://images.pexels.com/photos/31268612/pexels-photo-31268612.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.36&fp-z=1.15&w=900&h=620',
   },
 ];
 
