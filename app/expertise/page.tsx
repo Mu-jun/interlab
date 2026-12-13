@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const fields = [
   {
     image:
-      'https://images.pexels.com/photos/7989094/pexels-photo-7989094.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+      'https://images.pexels.com/photos/7964418/pexels-photo-7964418.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'LEADERSHIP COACHING',
     label: '리더십 코칭',
     description:
@@ -19,21 +19,21 @@ const fields = [
   },
   {
     image:
-      'https://images.pexels.com/photos/7652188/pexels-photo-7652188.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+      'https://images.pexels.com/photos/7651940/pexels-photo-7651940.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'COMMUNICATION',
     label: '조직 커뮤니케이션',
     description: '구성원 간 소통, 갈등 관리, 관계 개선 및 협업 역량 강화',
   },
   {
     image:
-      'https://images.pexels.com/photos/8374283/pexels-photo-8374283.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+      'https://images.pexels.com/photos/7989138/pexels-photo-7989138.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'CAREER DEVELOPMENT',
     label: '커리어 개발',
     description: '개인의 강점과 경험을 분석하고 진로 방향 및 성장 전략 설계',
   },
   {
     image:
-      'https://images.pexels.com/photos/7652048/pexels-photo-7652048.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+      'https://images.pexels.com/photos/7651973/pexels-photo-7651973.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'ORGANIZATIONAL GROWTH',
     label: '조직 성장',
     description:
@@ -54,22 +54,22 @@ type Activity = {
 const activities: Activity[] = [
   {
     image:
-      'https://images.pexels.com/photos/16859956/pexels-photo-16859956.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+      'https://images.pexels.com/photos/7652055/pexels-photo-7652055.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
     category: '세미나 및 강연',
   },
   {
     image:
-      'https://images.pexels.com/photos/8102299/pexels-photo-8102299.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+      'https://images.pexels.com/photos/7652188/pexels-photo-7652188.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
     category: '기업 및 기관 교육',
   },
   {
     image:
-      'https://images.pexels.com/photos/7594479/pexels-photo-7594479.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+      'https://images.pexels.com/photos/7651968/pexels-photo-7651968.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
     category: '코칭 및 멘토링',
   },
   {
     image:
-      'https://images.pexels.com/photos/7718788/pexels-photo-7718788.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+      'https://images.pexels.com/photos/8554090/pexels-photo-8554090.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
     category: '교육 콘텐츠 및 자체 개발 자료',
   },
 ];

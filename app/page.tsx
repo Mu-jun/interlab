@@ -7,6 +7,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import Link from 'next/link';
 import type { CSSProperties } from 'react';
 
 // 첫 화면 배경 슬라이드. 장수를 바꾸면 globals.css의 hero-* 애니메이션 시간과 비율도 함께 바꾼다.
@@ -26,6 +27,28 @@ const values = [
   { label: 'PEOPLE', Icon: Users },
   { label: 'CONNECTION', Icon: Network },
   { label: 'GROWTH', Icon: TrendingUp },
+];
+
+// 문구는 app/programs/page.tsx와 같은 내용이다.
+const programs = [
+  {
+    image:
+      'https://images.pexels.com/photos/8554076/pexels-photo-8554076.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    label: 'CORPORATE PROGRAMS',
+    title: '기업 임원 코칭과 조직 성장 교육',
+    description:
+      '기업의 특성과 교육 목적에 맞춘 맞춤형 코칭 및 교육 프로그램을 제공합니다.',
+    href: '/programs#corporate',
+  },
+  {
+    image:
+      'https://images.pexels.com/photos/7972948/pexels-photo-7972948.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    label: 'INTERLAB FELLOWSHIP',
+    title: '청년을 위한 선발형 성장 지원 프로그램',
+    description:
+      '자신의 커리어를 주도적으로 설계하고 성장하고자 하는 청년을 지원합니다.',
+    href: '/programs#fellowship',
+  },
 ];
 
 export default function HomePage() {
@@ -101,6 +124,38 @@ export default function HomePage() {
                 </span>
                 <span>{label}</span>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="container">
+          <header className="section-heading">
+            <p className="eyebrow">PROGRAMS</p>
+            <h2>개인의 성장부터 조직의 변화까지.</h2>
+          </header>
+          <div className="field-grid">
+            {programs.map((program) => (
+              <article className="media-card" key={program.label}>
+                <div
+                  className="image-slot"
+                  role="img"
+                  aria-label={program.title}
+                  style={{ backgroundImage: `url("${program.image}")` }}
+                />
+                <div className="media-card__body">
+                  <p className="media-card__label">{program.label}</p>
+                  <h3>{program.title}</h3>
+                  <p>{program.description}</p>
+                  <Link
+                    className="button button--light media-card__action"
+                    href={program.href}
+                  >
+                    프로그램 보기 <ArrowRight size={17} />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>
