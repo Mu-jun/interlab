@@ -35,16 +35,6 @@ const inquiryTypes = [
   },
 ];
 
-// 대표 연락처와 공식 이메일은 실제 운영 중인 정보가 정해지면 채운다. 빈 항목은 화면에 나오지 않는다.
-const companyInfo = [
-  ['상호명', '인터랩'],
-  ['대표자명', '한수정'],
-  ['사업자등록번호', '770-24-02200'],
-  ['사업장 소재지', '경기도 안산시 상록구 광덕1로 385, 301호(이동, 엔타운)'],
-  ['대표 연락처', ''],
-  ['공식 이메일', ''],
-];
-
 export default function ContactPage() {
   return (
     <>
@@ -98,29 +88,6 @@ export default function ContactPage() {
           <Suspense fallback={<div className="inquiry-form-loading" />}>
             <InquiryForm />
           </Suspense>
-        </div>
-      </section>
-
-      <section className="page-section page-section--tint">
-        <div className="container contact-info">
-          <header className="section-heading">
-            <p className="eyebrow">CONTACT INFORMATION</p>
-            <h2>
-              INTERLAB과 함께
-              <br />
-              새로운 가능성을 시작하세요.
-            </h2>
-          </header>
-          <dl className="detail-list">
-            {companyInfo
-              .filter(([, value]) => value)
-              .map(([term, value]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-          </dl>
         </div>
       </section>
     </>
