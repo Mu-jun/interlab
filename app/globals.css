@@ -542,7 +542,7 @@ a {
   background: #dce7f2 center/cover no-repeat;
 }
 .about-hero {
-  background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85');
+  background-image: url('https://images.pexels.com/photos/7651982/pexels-photo-7651982.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.42&fp-y=0.45&fp-z=1.2&w=2200&h=1000');
   background-position: center 42%;
 }
 .subpage-hero__overlay {
@@ -801,9 +801,13 @@ a {
 }
 
 /* Expertise, Programs and Contact routes */
-.expertise-hero,
-.programs-hero,
-.contact-hero,
+.hero,
+.values-section,
+.intro-section,
+.subpage-hero,
+.principles-section,
+.about-statement,
+.experts-page,
 .page-section,
 .process-section,
 .page-closing {
@@ -865,13 +869,16 @@ a {
 }
 
 .expertise-hero {
-  background-image: url('https://images.pexels.com/photos/7989081/pexels-photo-7989081.jpeg?auto=compress&cs=tinysrgb&w=2200');
+  background-image: url('https://images.pexels.com/photos/7651942/pexels-photo-7651942.jpeg?auto=compress&cs=tinysrgb&w=2200');
+  background-position: 75% 20%;
 }
 .programs-hero {
-  background-image: url('https://images.pexels.com/photos/8518623/pexels-photo-8518623.jpeg?auto=compress&cs=tinysrgb&w=2200');
+  background-image: url('https://images.pexels.com/photos/7652185/pexels-photo-7652185.jpeg?auto=compress&cs=tinysrgb&w=2200');
+  background-position: 80% 10%;
 }
 .contact-hero {
-  background-image: url('https://images.pexels.com/photos/12470396/pexels-photo-12470396.jpeg?auto=compress&cs=tinysrgb&w=2200');
+  background-image: url('https://images.pexels.com/photos/7651954/pexels-photo-7651954.jpeg?auto=compress&cs=tinysrgb&w=2200');
+  background-position: 90% 40%;
 }
 
 /* 이미지 자리. 이미지가 없는 동안 빈 칸으로 보인다 */
@@ -919,6 +926,9 @@ a {
   font-size: 21px;
   font-weight: 700;
   line-height: 1.45;
+}
+.media-card__action {
+  margin-top: 22px;
 }
 .media-card__body > p:not(.media-card__label) {
   margin: 0;
@@ -1248,5 +1258,62 @@ a {
   }
   .contact-info .detail-list > div {
     grid-template-columns: 104px 1fr;
+  }
+}
+
+/* 섹션 제목 굵기 통일 */
+.values-copy h2,
+.intro-section h2,
+.principle-card h2,
+.about-statement h2,
+.expert-card h2 {
+  font-weight: 700;
+}
+
+/* 하위 페이지 상단 사진: 배경을 물려받은 층만 천천히 확대한다 */
+.subpage-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+}
+@keyframes subpage-hero-zoom {
+  to {
+    transform: scale(1.03);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .subpage-hero::before {
+    animation: subpage-hero-zoom 8s ease-out forwards;
+  }
+  /* 스크롤 위치에 맞춰 떠오른다. 지원하지 않는 브라우저에서는 처음부터 보인다 */
+  @supports (animation-timeline: view()) {
+    .section-heading,
+    .media-card,
+    .inquiry-card,
+    .expert-card,
+    .program-row,
+    .fellowship,
+    .process-list li,
+    .intro-section__inner,
+    .about-statement > .container {
+      animation: reveal ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .media-card .image-slot {
+    transition: transform 0.4s ease;
+  }
+  .media-card:hover .image-slot {
+    transform: scale(1.03);
   }
 }

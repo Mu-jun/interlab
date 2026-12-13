@@ -30,7 +30,7 @@ const corporatePrograms = [
   },
   {
     image:
-      'https://images.pexels.com/photos/7652180/pexels-photo-7652180.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900',
+      'https://images.pexels.com/photos/7653473/pexels-photo-7653473.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900',
     label: 'ORGANIZATIONAL GROWTH',
     title: '함께 일하는 방식을 바꾸는 조직 성장 교육',
     paragraphs: [
@@ -188,7 +188,7 @@ export default function ProgramsPage() {
               aria-label="INTERLAB FELLOWSHIP"
               style={{
                 backgroundImage:
-                  'url("https://images.pexels.com/photos/8518624/pexels-photo-8518624.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900")',
+                  'url("https://images.pexels.com/photos/7989136/pexels-photo-7989136.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900")',
               }}
             />
             <div className="fellowship__lists">
