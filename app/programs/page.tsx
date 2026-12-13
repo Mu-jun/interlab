@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 
 const corporatePrograms = [
   {
+    image:
+      'https://images.pexels.com/photos/7964421/pexels-photo-7964421.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900',
     label: 'EXECUTIVE COACHING',
     title: '리더십과 조직을 변화시키는 임원 코칭',
     paragraphs: [
@@ -27,6 +29,8 @@ const corporatePrograms = [
     target: '기업 임원, 대표, 조직 리더',
   },
   {
+    image:
+      'https://images.pexels.com/photos/7652180/pexels-photo-7652180.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900',
     label: 'ORGANIZATIONAL GROWTH',
     title: '함께 일하는 방식을 바꾸는 조직 성장 교육',
     paragraphs: [
@@ -125,7 +129,12 @@ export default function ProgramsPage() {
           <div className="program-list">
             {corporatePrograms.map((program, index) => (
               <article className="program-row" key={program.label}>
-                <div className="image-slot" />
+                <div
+                  className="image-slot"
+                  role="img"
+                  aria-label={program.title}
+                  style={{ backgroundImage: `url("${program.image}")` }}
+                />
                 <div className="program-row__body">
                   <p className="media-card__label">
                     PROGRAM {String(index + 1).padStart(2, '0')}.{' '}
@@ -173,7 +182,15 @@ export default function ProgramsPage() {
             <span className="audience-tag">청년 대상 · 선발자 무상 지원</span>
           </header>
           <div className="fellowship">
-            <div className="image-slot" />
+            <div
+              className="image-slot"
+              role="img"
+              aria-label="INTERLAB FELLOWSHIP"
+              style={{
+                backgroundImage:
+                  'url("https://images.pexels.com/photos/8518624/pexels-photo-8518624.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900")',
+              }}
+            />
             <div className="fellowship__lists">
               <div>
                 <h3>주요 지원 내용</h3>

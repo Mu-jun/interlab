@@ -772,6 +772,16 @@ a {
   color: #68778a;
 }
 
+.expertise-hero {
+  background-image: url('https://images.pexels.com/photos/7989081/pexels-photo-7989081.jpeg?auto=compress&cs=tinysrgb&w=2200');
+}
+.programs-hero {
+  background-image: url('https://images.pexels.com/photos/8518623/pexels-photo-8518623.jpeg?auto=compress&cs=tinysrgb&w=2200');
+}
+.contact-hero {
+  background-image: url('https://images.pexels.com/photos/12470396/pexels-photo-12470396.jpeg?auto=compress&cs=tinysrgb&w=2200');
+}
+
 /* 이미지 자리. 이미지가 없는 동안 빈 칸으로 보인다 */
 .image-slot {
   aspect-ratio: 16 / 10;

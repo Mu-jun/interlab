@@ -10,22 +10,30 @@ export const metadata: Metadata = {
 
 const fields = [
   {
+    image:
+      'https://images.pexels.com/photos/7989094/pexels-photo-7989094.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'LEADERSHIP COACHING',
     label: '리더십 코칭',
     description:
       '조직을 이끄는 리더의 자기 이해, 의사결정, 조직 관리 및 리더십 역량 강화',
   },
   {
+    image:
+      'https://images.pexels.com/photos/7652188/pexels-photo-7652188.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'COMMUNICATION',
     label: '조직 커뮤니케이션',
     description: '구성원 간 소통, 갈등 관리, 관계 개선 및 협업 역량 강화',
   },
   {
+    image:
+      'https://images.pexels.com/photos/8374283/pexels-photo-8374283.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'CAREER DEVELOPMENT',
     label: '커리어 개발',
     description: '개인의 강점과 경험을 분석하고 진로 방향 및 성장 전략 설계',
   },
   {
+    image:
+      'https://images.pexels.com/photos/7652048/pexels-photo-7652048.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
     title: 'ORGANIZATIONAL GROWTH',
     label: '조직 성장',
     description:
@@ -37,6 +45,8 @@ const fields = [
 // 빈 항목은 화면에 "준비 중"으로 보인다.
 const mentors = [
   {
+    image:
+      'https://images.pexels.com/photos/16963942/pexels-photo-16963942.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=800&h=1000',
     name: '김태훈',
     role: '조직문화 전문가',
     career: '前 삼성전자 인사팀장',
@@ -45,6 +55,8 @@ const mentors = [
     coaching: '조직문화와 리더십 전략',
   },
   {
+    image:
+      'https://images.pexels.com/photos/26728093/pexels-photo-26728093.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=800&h=1000',
     name: '이수연',
     role: '커리어 컨설턴트',
     career: '前 LG그룹 HR 담당',
@@ -53,6 +65,8 @@ const mentors = [
     coaching: '커리어 개발 및 경력 설계',
   },
   {
+    image:
+      'https://images.pexels.com/photos/31268612/pexels-photo-31268612.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=800&h=1000',
     name: '박지민',
     role: '비즈니스 코치',
     career: '前 네이버 인사팀',
@@ -63,6 +77,7 @@ const mentors = [
 ];
 
 type Activity = {
+  image: string;
   category: string;
   // 인터랩 명의의 활동과 멘토 개인의 과거 활동을 구분한다.
   owner?: '인터랩 활동' | '멘토 개인 활동';
@@ -72,10 +87,26 @@ type Activity = {
 
 // 실제 활동만 적는다. 내용이 없으면 "준비 중"으로 보인다.
 const activities: Activity[] = [
-  { category: '세미나 및 강연' },
-  { category: '기업 및 기관 교육' },
-  { category: '코칭 및 멘토링' },
-  { category: '교육 콘텐츠 및 자체 개발 자료' },
+  {
+    image:
+      'https://images.pexels.com/photos/16859956/pexels-photo-16859956.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    category: '세미나 및 강연',
+  },
+  {
+    image:
+      'https://images.pexels.com/photos/8102299/pexels-photo-8102299.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    category: '기업 및 기관 교육',
+  },
+  {
+    image:
+      'https://images.pexels.com/photos/7594479/pexels-photo-7594479.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    category: '코칭 및 멘토링',
+  },
+  {
+    image:
+      'https://images.pexels.com/photos/7718788/pexels-photo-7718788.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    category: '교육 콘텐츠 및 자체 개발 자료',
+  },
 ];
 
 export default function ExpertisePage() {
@@ -107,7 +138,12 @@ export default function ExpertisePage() {
           <div className="field-grid">
             {fields.map((field, index) => (
               <article className="media-card" key={field.title}>
-                <div className="image-slot" />
+                <div
+                  className="image-slot"
+                  role="img"
+                  aria-label={field.label}
+                  style={{ backgroundImage: `url("${field.image}")` }}
+                />
                 <div className="media-card__body">
                   <p className="media-card__label">
                     {String(index + 1).padStart(2, '0')}. {field.title}
@@ -134,7 +170,12 @@ export default function ExpertisePage() {
           <div className="mentor-grid">
             {mentors.map((mentor) => (
               <article className="media-card" key={mentor.name}>
-                <div className="image-slot image-slot--portrait" />
+                <div
+                  className="image-slot image-slot--portrait"
+                  role="img"
+                  aria-label={`${mentor.name} 멘토 프로필 이미지`}
+                  style={{ backgroundImage: `url("${mentor.image}")` }}
+                />
                 <div className="media-card__body">
                   <h3>{mentor.name} 멘토</h3>
                   <p>{mentor.role}</p>
@@ -173,7 +214,12 @@ export default function ExpertisePage() {
           <div className="activity-grid">
             {activities.map((activity) => (
               <article className="media-card" key={activity.category}>
-                <div className="image-slot" />
+                <div
+                  className="image-slot"
+                  role="img"
+                  aria-label={activity.category}
+                  style={{ backgroundImage: `url("${activity.image}")` }}
+                />
                 <div className="media-card__body">
                   {activity.owner && (
                     <p className="media-card__label">{activity.owner}</p>
