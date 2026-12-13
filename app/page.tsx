@@ -16,16 +16,6 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <video
-          className="hero__video"
-          src="/videos/home_hero.mp4"
-          poster="/images/home_hero.webp"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        />
         <div className="hero__shade" />
         <div className="container hero__content">
           <p className="eyebrow hero__eyebrow">INTERLAB</p>
