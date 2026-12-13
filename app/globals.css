@@ -70,6 +70,9 @@ a {
   background: var(--navy);
   transition: right 0.2s ease;
 }
+.main-nav a[aria-current] {
+  font-weight: 800;
+}
 .main-nav a:hover::after {
   right: 0;
 }
@@ -372,6 +375,12 @@ a {
 .button--light {
   color: white;
   background: var(--navy);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.button--light:hover {
+  background: #203b55;
 }
 
 .site-footer {
@@ -701,6 +710,7 @@ a {
   border-radius: 50%;
   color: #20364c;
   font-size: 24px;
+  transition: transform 0.2s;
 }
 .expert-card ul {
   display: grid;
@@ -816,6 +826,13 @@ a {
 }
 .page-closing {
   margin-top: 0;
+}
+.page-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
 }
 .page-section {
   padding: 100px 0;
@@ -1271,11 +1288,31 @@ a {
     }
   }
 }
+
+/* 본문 사진: 사진 위에 올렸을 때만, 배경을 물려받은 층을 칸 안에서 확대한다 */
+.image-slot,
+.expert-card__photo {
+  position: relative;
+  overflow: hidden;
+}
+.image-slot::before,
+.expert-card__photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .media-card .image-slot {
+  .image-slot::before,
+  .expert-card__photo::before {
     transition: transform 0.4s ease;
   }
-  .media-card:hover .image-slot {
+  .image-slot:hover::before,
+  .expert-card__photo:hover::before {
     transform: scale(1.03);
+  }
+  .button--light:hover,
+  .expert-card__plus:hover {
+    transform: translateY(-2px);
   }
 }
