@@ -41,41 +41,6 @@ const fields = [
   },
 ];
 
-// 이름, 직책, 경력은 app/experts/page.tsx와 같은 내용이다. 바꿀 때 함께 고친다.
-// 빈 항목은 화면에 "준비 중"으로 보인다.
-const mentors = [
-  {
-    image:
-      'https://images.pexels.com/photos/16963942/pexels-photo-16963942.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=800&h=1000',
-    name: '김태훈',
-    role: '조직문화 전문가',
-    career: '前 삼성전자 인사팀장',
-    education: '',
-    projects: '',
-    coaching: '조직문화와 리더십 전략',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/26728093/pexels-photo-26728093.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=800&h=1000',
-    name: '이수연',
-    role: '커리어 컨설턴트',
-    career: '前 LG그룹 HR 담당',
-    education: '',
-    projects: '',
-    coaching: '커리어 개발 및 경력 설계',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/31268612/pexels-photo-31268612.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=800&h=1000',
-    name: '박지민',
-    role: '비즈니스 코치',
-    career: '前 네이버 인사팀',
-    education: '',
-    projects: '',
-    coaching: '리더십과 팀 빌딩',
-  },
-];
-
 type Activity = {
   image: string;
   category: string;
@@ -158,50 +123,6 @@ export default function ExpertisePage() {
       </section>
 
       <section className="page-section page-section--white">
-        <div className="container">
-          <header className="section-heading">
-            <p className="eyebrow">EXPERT NETWORK</p>
-            <h2>경험과 전문성을 바탕으로 함께하는 전문 멘토진</h2>
-            <p>
-              인터랩은 다양한 실무 경험과 전문성을 갖춘 멘토진을 통해 개인과
-              조직의 성장 과정을 지원합니다.
-            </p>
-          </header>
-          <div className="mentor-grid">
-            {mentors.map((mentor) => (
-              <article className="media-card" key={mentor.name}>
-                <div
-                  className="image-slot image-slot--portrait"
-                  role="img"
-                  aria-label={`${mentor.name} 멘토 프로필 이미지`}
-                  style={{ backgroundImage: `url("${mentor.image}")` }}
-                />
-                <div className="media-card__body">
-                  <h3>{mentor.name} 멘토</h3>
-                  <p>{mentor.role}</p>
-                  <dl className="detail-list">
-                    {[
-                      ['주요 경력', mentor.career],
-                      ['학력 및 자격', mentor.education],
-                      ['대표 활동', mentor.projects],
-                      ['코칭 분야', mentor.coaching],
-                    ].map(([term, value]) => (
-                      <div key={term}>
-                        <dt>{term}</dt>
-                        <dd className={value ? undefined : 'is-pending'}>
-                          {value || '준비 중'}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section">
         <div className="container">
           <header className="section-heading">
             <p className="eyebrow">ACTIVITIES &amp; EXPERIENCE</p>
