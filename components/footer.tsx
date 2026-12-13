@@ -28,6 +28,7 @@ export function Footer() {
         <div className="footer-links">
           <Link href="/">Home</Link>
           <Link href="/about">About</Link>
+          <Link href="/experts">Experts</Link>
           <Link href="/expertise">Expertise</Link>
           <Link href="/programs">Programs</Link>
           <Link href="/contact">Contact</Link>
