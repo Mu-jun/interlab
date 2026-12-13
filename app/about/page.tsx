@@ -1,4 +1,5 @@
 import { ArrowRight, Handshake, Lightbulb, Users } from 'lucide-react';
+import Link from 'next/link';
 
 const principles = [
   {
@@ -62,9 +63,9 @@ export default function AboutPage() {
             사람을 이해하고 관계를 연결하며, 각자의 가능성이 충분히 발휘되는
             환경을 만듭니다.
           </p>
-          <a className="button button--light" href="/experts">
+          <Link className="button button--light" href="/experts">
             전문가 만나보기 <ArrowRight size={17} />
-          </a>
+          </Link>
         </div>
       </section>
     </>

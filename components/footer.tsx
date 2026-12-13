@@ -11,7 +11,7 @@ export function Footer() {
           </Link>
           <p className="footer-tagline">Career Coaching &amp; Growth</p>
         </div>
-        <Link className="footer-contact" href="/contact">
+        <Link className="footer-contact" href="/contact#apply">
           함께 성장할 준비가 되셨나요? <ArrowUpRight size={18} />
         </Link>
       </div>
@@ -28,6 +28,7 @@ export function Footer() {
         <div className="footer-links">
           <Link href="/">Home</Link>
           <Link href="/about">About</Link>
+          <Link href="/experts">Experts</Link>
           <Link href="/expertise">Expertise</Link>
           <Link href="/programs">Programs</Link>
           <Link href="/contact">Contact</Link>

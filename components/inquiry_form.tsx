@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import type { SubmitEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 
 type Field = {
   name: string;
@@ -96,9 +96,9 @@ const forms: Record<
   },
 };
 
-function FieldInput({ field }: { field: Field }) {
+function FieldInput({ field, id }: { field: Field; id: string }) {
   const common = {
-    id: `field-${field.name}`,
+    id,
     name: field.name,
     required: !field.optional,
   };
@@ -124,7 +124,7 @@ function FieldInput({ field }: { field: Field }) {
   );
 }
 
-function FormBody({ type }: { type: string }) {
+function FormBody({ type, hidden }: { type: string; hidden: boolean }) {
   const form = forms[type];
 
   // 접수 기능(메일 발송이나 저장)이 아직 없다. 연결할 때 이 함수를 바꾼다.
@@ -133,7 +133,7 @@ function FormBody({ type }: { type: string }) {
   }
 
   return (
-    <form className="inquiry-form" onSubmit={handleSubmit}>
+    <form className="inquiry-form" hidden={hidden} onSubmit={handleSubmit}>
       <h3>{form.title}</h3>
       <div className="inquiry-form__fields">
         {form.fields.map((field) => (
@@ -141,11 +141,11 @@ function FormBody({ type }: { type: string }) {
             className={field.type === 'textarea' ? 'is-wide' : undefined}
             key={field.name}
           >
-            <label htmlFor={`field-${field.name}`}>
+            <label htmlFor={`${type}-${field.name}`}>
               {field.label}
               {field.optional && <span> (선택)</span>}
             </label>
-            <FieldInput field={field} />
+            <FieldInput field={field} id={`${type}-${field.name}`} />
           </div>
         ))}
       </div>
@@ -168,7 +168,26 @@ function FormBody({ type }: { type: string }) {
 
 export function InquiryForm() {
   const requested = useSearchParams().get('type') ?? '';
-  const type = Object.hasOwn(forms, requested) ? requested : 'corporate';
+  const [type, setType] = useState('corporate');
+  // 주소에 유형이 없으면 보고 있던 양식을 유지한다.
+  if (requested !== type && Object.hasOwn(forms, requested)) setType(requested);
+
+  // Link는 현재 주소와 같은 주소를 누르면 스크롤하지 않으므로 직접 이동한다.
+  useEffect(() => {
+    const scrollToForm = (event: MouseEvent) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>(
+        'a[href$="#apply"]',
+      );
+      if (
+        link?.href === window.location.href &&
+        !link.closest('.inquiry-tabs')
+      ) {
+        document.getElementById('apply')?.scrollIntoView();
+      }
+    };
+    document.addEventListener('click', scrollToForm);
+    return () => document.removeEventListener('click', scrollToForm);
+  }, []);
 
   return (
     <>
@@ -184,7 +203,10 @@ export function InquiryForm() {
           </Link>
         ))}
       </nav>
-      <FormBody key={type} type={type} />
+      {/* 양식을 바꿔도 쓰던 내용이 남도록 모두 두고 선택한 것만 보여 준다 */}
+      {Object.keys(forms).map((key) => (
+        <FormBody key={key} type={key} hidden={key !== type} />
+      ))}
     </>
   );
 }

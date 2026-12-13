@@ -133,7 +133,7 @@ export default function HomePage() {
         <div className="container">
           <header className="section-heading">
             <p className="eyebrow">PROGRAMS</p>
-            <h2>개인의 성장부터 조직의 변화까지.</h2>
+            <h2>기업과 청년을 위한 프로그램</h2>
           </header>
           <div className="field-grid">
             {programs.map((program) => (
@@ -166,9 +166,9 @@ export default function HomePage() {
           <p className="eyebrow">GROW TOGETHER</p>
           <h2>사람과 조직의 가능성을 연결합니다.</h2>
           <p>전문가와 함께 더 나은 내일을 설계하는 여정을 시작해 보세요.</p>
-          <a className="button button--light" href="/about">
+          <Link className="button button--light" href="/about">
             인터랩 알아보기 <ArrowRight size={17} />
-          </a>
+          </Link>
         </div>
       </section>
     </>

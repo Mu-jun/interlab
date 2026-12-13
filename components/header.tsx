@@ -2,6 +2,7 @@
 
 import { ArrowRight, Menu, X } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 const navItems = [
@@ -15,6 +16,7 @@ const navItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="site-header">
@@ -39,6 +41,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}
@@ -46,13 +49,13 @@ export function Header() {
           ))}
           <Link
             className="header-cta header-cta--mobile"
-            href="/contact"
+            href="/contact#apply"
             onClick={() => setOpen(false)}
           >
             상담하기 <ArrowRight size={17} />
           </Link>
         </nav>
-        <Link className="header-cta header-cta--desktop" href="/contact">
+        <Link className="header-cta header-cta--desktop" href="/contact#apply">
           상담하기 <ArrowRight size={17} />
         </Link>
       </div>

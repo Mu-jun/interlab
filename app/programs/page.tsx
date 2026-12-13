@@ -247,7 +247,7 @@ export default function ProgramsPage() {
             성장은 실행에서 완성됩니다.
           </h2>
           <p>인터랩과 함께 더 나은 개인과 조직의 성장을 시작해 보세요.</p>
-          <Link className="button button--light" href="/contact">
+          <Link className="button button--light" href="/contact#apply">
             상담하기 <ArrowRight size={17} />
           </Link>
         </div>
