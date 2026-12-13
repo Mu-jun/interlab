@@ -749,9 +749,6 @@ a {
   font-size: 14px;
   font-weight: 700;
 }
-.is-pending {
-  color: #68778a;
-}
 
 .expertise-hero {
   background-image: url('https://images.pexels.com/photos/7989081/pexels-photo-7989081.jpeg?auto=compress&cs=tinysrgb&w=2200');
@@ -1016,15 +1013,6 @@ a {
   font-size: 22px;
   font-weight: 700;
 }
-.inquiry-form__notice {
-  margin: 0 0 30px;
-  padding: 14px 18px;
-  border-radius: 8px;
-  color: #203b55;
-  background: #edf3fb;
-  font-size: 15px;
-  line-height: 1.7;
-}
 .inquiry-form__fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1089,11 +1077,6 @@ a {
 .inquiry-form button {
   border: 0;
   cursor: pointer;
-}
-.inquiry-form__result {
-  min-height: 1.7em;
-  margin: 18px 0 0;
-  line-height: 1.7;
 }
 .contact-info {
   display: grid;

@@ -50,7 +50,7 @@ type Activity = {
   description?: string;
 };
 
-// 실제 활동만 적는다. 내용이 없으면 "준비 중"으로 보인다.
+// 실제 활동만 적는다. 내용이 없으면 분류 이름만 보인다.
 const activities: Activity[] = [
   {
     image:
@@ -147,9 +147,7 @@ export default function ExpertisePage() {
                   )}
                   <h3>{activity.category}</h3>
                   {activity.date && <p>{activity.date}</p>}
-                  <p className={activity.description ? undefined : 'is-pending'}>
-                    {activity.description ?? '준비 중'}
-                  </p>
+                  {activity.description && <p>{activity.description}</p>}
                 </div>
               </article>
             ))}

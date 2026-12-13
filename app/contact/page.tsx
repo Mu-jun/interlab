@@ -35,7 +35,7 @@ const inquiryTypes = [
   },
 ];
 
-// 대표 연락처와 공식 이메일은 실제 운영 중인 정보가 정해지면 채운다.
+// 대표 연락처와 공식 이메일은 실제 운영 중인 정보가 정해지면 채운다. 빈 항목은 화면에 나오지 않는다.
 const companyInfo = [
   ['상호명', '인터랩'],
   ['대표자명', '한수정'],
@@ -112,14 +112,14 @@ export default function ContactPage() {
             </h2>
           </header>
           <dl className="detail-list">
-            {companyInfo.map(([term, value]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd className={value ? undefined : 'is-pending'}>
-                  {value || '준비 중'}
-                </dd>
-              </div>
-            ))}
+            {companyInfo
+              .filter(([, value]) => value)
+              .map(([term, value]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
           </dl>
         </div>
       </section>

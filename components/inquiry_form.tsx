@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useState, type SubmitEvent } from 'react';
+import type { SubmitEvent } from 'react';
 
 type Field = {
   name: string;
@@ -126,20 +126,15 @@ function FieldInput({ field }: { field: Field }) {
 
 function FormBody({ type }: { type: string }) {
   const form = forms[type];
-  const [submitted, setSubmitted] = useState(false);
 
-  // 접수 기능(메일 발송이나 저장)이 아직 없다. 연결할 때 이 함수와 안내 문구를 바꾼다.
+  // 접수 기능(메일 발송이나 저장)이 아직 없다. 연결할 때 이 함수를 바꾼다.
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
   }
 
   return (
     <form className="inquiry-form" onSubmit={handleSubmit}>
       <h3>{form.title}</h3>
-      <p className="inquiry-form__notice">
-        온라인 접수는 준비 중입니다. 지금은 작성하신 내용이 전송되지 않습니다.
-      </p>
       <div className="inquiry-form__fields">
         {form.fields.map((field) => (
           <div
@@ -167,10 +162,6 @@ function FormBody({ type }: { type: string }) {
       <button className="button button--light" type="submit">
         {form.submit}
       </button>
-      <p className="inquiry-form__result" role="status">
-        {submitted &&
-          '아직 접수되지 않았습니다. 온라인 접수 기능을 준비하고 있으며, 작성하신 내용은 전송되거나 저장되지 않았습니다.'}
-      </p>
     </form>
   );
 }
