@@ -9,7 +9,7 @@ export function Footer() {
           <Link className="brand brand--footer" href="/">
             INTERLAB
           </Link>
-          <p className="footer-tagline">Better careers. Better connections.</p>
+          <p className="footer-tagline">Career Coaching &amp; Growth</p>
         </div>
         <Link className="footer-contact" href="/contact">
           함께 성장할 준비가 되셨나요? <ArrowUpRight size={18} />
@@ -26,7 +26,10 @@ export function Footer() {
       <div className="container site-footer__bottom">
         <span>Copyright © 2026 INTERLAB. All Rights Reserved.</span>
         <div className="footer-links">
+          <Link href="/">Home</Link>
           <Link href="/about">About</Link>
+          <Link href="/expertise">Expertise</Link>
+          <Link href="/programs">Programs</Link>
           <Link href="/contact">Contact</Link>
         </div>
       </div>
