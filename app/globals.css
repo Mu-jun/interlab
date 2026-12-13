@@ -103,12 +103,123 @@ a {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: #dce7f2 url('/images/home_hero.webp') center 48% / cover
+  background: #dce7f2 url('/images/home_hero_1.webp') center 48% / cover
     no-repeat;
 }
 /* Replace the URL below with your licensed hero image in /public/images. */
 .hero {
-  background-image: url('/images/home_hero.webp');
+  background-image: url('/images/home_hero_1.webp');
+}
+/* 첫 화면 배경 슬라이드: 5장 x 6초 = 30초. 1.5초 동안 다음 장이 이전 장 위로 겹치며 나타난다 */
+.hero__slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: center 48% / cover no-repeat;
+  animation:
+    hero-fade 30s linear infinite,
+    hero-zoom 30s linear infinite;
+}
+@keyframes hero-fade {
+  0% {
+    opacity: 0;
+    z-index: 2;
+  }
+  5%,
+  19.9% {
+    opacity: 1;
+    z-index: 2;
+  }
+  20%,
+  25% {
+    opacity: 1;
+    z-index: 1;
+  }
+  25.1%,
+  100% {
+    opacity: 0;
+    z-index: 1;
+  }
+}
+@keyframes hero-zoom {
+  0% {
+    transform: scale(1);
+  }
+  25%,
+  100% {
+    transform: scale(1.03);
+  }
+}
+.hero__controls {
+  position: absolute;
+  right: max(4.5vw, calc((100% - 1380px) / 2));
+  bottom: 24px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+}
+.hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a9b5c3;
+  animation: hero-dot 30s linear infinite;
+}
+@keyframes hero-dot {
+  0% {
+    background: #a9b5c3;
+  }
+  5%,
+  20% {
+    background: var(--navy);
+  }
+  25%,
+  100% {
+    background: #a9b5c3;
+  }
+}
+.hero__pause {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--navy);
+  cursor: pointer;
+}
+.hero__pause input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.hero__pause:has(:focus-visible) {
+  outline: 2px solid var(--navy);
+}
+.hero__pause:has(:checked) .lucide-pause,
+.hero__pause:has(input:not(:checked)) .lucide-play {
+  display: none;
+}
+.hero:has(.hero__pause :checked) :is(.hero__slide, .hero__dot) {
+  animation-play-state: paused;
+}
+/* 모션 줄이기를 켠 방문자에게는 .hero의 배경(첫 장)만 보여 준다 */
+@media (prefers-reduced-motion: reduce) {
+  .hero__slides,
+  .hero__controls {
+    display: none;
+  }
 }
 .hero__shade {
   position: absolute;
@@ -348,7 +459,10 @@ a {
   }
   .hero {
     min-height: 720px;
-    background-position: 70% center;
+    background-position: 71% center;
+  }
+  .hero__slide {
+    background-position: var(--mobile-position) center;
   }
   .hero__shade {
     background: linear-gradient(
