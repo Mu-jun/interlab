@@ -7,7 +7,7 @@ import { useEffect, useState, type SubmitEvent } from 'react';
 type Field = {
   name: string;
   label: string;
-  type?: 'text' | 'tel' | 'email' | 'textarea' | 'select';
+  type?: 'text' | 'tel' | 'email' | 'textarea' | 'select' | 'date';
   options?: string[];
   autoComplete?: string;
   optional?: boolean;
@@ -26,7 +26,11 @@ const email: Field = {
   autoComplete: 'email',
 };
 const personName: Field = { name: 'name', label: '이름', autoComplete: 'name' };
-const message: Field = { name: 'message', label: '문의 내용', type: 'textarea' };
+const message: Field = {
+  name: 'message',
+  label: '문의 내용',
+  type: 'textarea',
+};
 
 const forms: Record<
   string,
@@ -51,9 +55,10 @@ const forms: Record<
         label: '희망 프로그램',
         type: 'select',
         options: ['임원 코칭', '조직 성장 교육', '상담 후 결정'],
+        optional: true,
       },
       { name: 'audience', label: '교육 대상 및 인원' },
-      { name: 'schedule', label: '희망 일정', optional: true },
+      { name: 'schedule', label: '희망 일정', type: 'date', optional: true },
       message,
     ],
   },
@@ -67,7 +72,7 @@ const forms: Record<
       email,
       { name: 'status', label: '현재 소속 및 상황' },
       { name: 'motivation', label: '지원 동기', type: 'textarea' },
-      { name: 'concern', label: '현재 커리어 고민', type: 'textarea' },
+      { name: 'concern', label: '현재 고민', type: 'textarea' },
       { name: 'goal', label: '프로그램 참여 목표', type: 'textarea' },
     ],
   },
@@ -81,7 +86,6 @@ const forms: Record<
         name: 'company',
         label: '소속',
         autoComplete: 'organization',
-        optional: true,
       },
       phone,
       email,

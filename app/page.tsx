@@ -32,8 +32,7 @@ const values = [
 // 문구는 app/programs/page.tsx와 같은 내용이다.
 const programs = [
   {
-    image:
-      'https://images.pexels.com/photos/8554076/pexels-photo-8554076.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    image: '/images/home_corporate.webp',
     label: 'CORPORATE PROGRAMS',
     title: '기업 임원 코칭과 조직 성장 교육',
     description:
@@ -41,8 +40,7 @@ const programs = [
     href: '/programs#corporate',
   },
   {
-    image:
-      'https://images.pexels.com/photos/7972948/pexels-photo-7972948.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    image: '/images/home_fellowship.webp',
     label: 'INTERLAB FELLOWSHIP',
     title: '청년을 위한 선발형 성장 지원 프로그램',
     description:
