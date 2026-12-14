@@ -551,8 +551,8 @@ a {
   background: #dce7f2 center/cover no-repeat;
 }
 .about-hero {
-  background-image: url('https://images.pexels.com/photos/7651982/pexels-photo-7651982.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.42&fp-y=0.45&fp-z=1.2&w=2200&h=1000');
-  background-position: center 42%;
+  background-image: url('/images/about_hero.webp');
+  background-position: 82% 0%;
 }
 .subpage-hero__overlay {
   position: absolute;
@@ -886,16 +886,16 @@ a {
 }
 
 .expertise-hero {
-  background-image: url('https://images.pexels.com/photos/7651942/pexels-photo-7651942.jpeg?auto=compress&cs=tinysrgb&w=2200');
-  background-position: 75% 20%;
+  background-image: url('/images/expertise_hero.webp');
+  background-position: 82% 20%;
 }
 .programs-hero {
-  background-image: url('https://images.pexels.com/photos/7652185/pexels-photo-7652185.jpeg?auto=compress&cs=tinysrgb&w=2200');
-  background-position: 80% 10%;
+  background-image: url('/images/programs_hero.webp');
+  background-position: 62% 0%;
 }
 .contact-hero {
-  background-image: url('https://images.pexels.com/photos/7651954/pexels-photo-7651954.jpeg?auto=compress&cs=tinysrgb&w=2200');
-  background-position: 90% 40%;
+  background-image: url('/images/contact_hero.webp');
+  background-position: 66% 0%;
 }
 
 /* 이미지 자리. 이미지가 없는 동안 빈 칸으로 보인다 */

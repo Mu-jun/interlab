@@ -10,30 +10,26 @@ export const metadata: Metadata = {
 
 const fields = [
   {
-    image:
-      'https://images.pexels.com/photos/7964418/pexels-photo-7964418.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    image: '/images/field_leadership.webp',
     title: 'LEADERSHIP COACHING',
     label: '리더십 코칭',
     description:
       '조직을 이끄는 리더의 자기 이해, 의사결정, 조직 관리 및 리더십 역량 강화',
   },
   {
-    image:
-      'https://images.pexels.com/photos/7651940/pexels-photo-7651940.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    image: '/images/field_communication.webp',
     title: 'COMMUNICATION',
     label: '조직 커뮤니케이션',
     description: '구성원 간 소통, 갈등 관리, 관계 개선 및 협업 역량 강화',
   },
   {
-    image:
-      'https://images.pexels.com/photos/7989138/pexels-photo-7989138.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    image: '/images/field_career.webp',
     title: 'CAREER DEVELOPMENT',
     label: '커리어 개발',
     description: '개인의 강점과 경험을 분석하고 진로 방향 및 성장 전략 설계',
   },
   {
-    image:
-      'https://images.pexels.com/photos/7651973/pexels-photo-7651973.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=750',
+    image: '/images/field_growth.webp',
     title: 'ORGANIZATIONAL GROWTH',
     label: '조직 성장',
     description:
@@ -53,23 +49,19 @@ type Activity = {
 // 실제 활동만 적는다. 내용이 없으면 분류 이름만 보인다.
 const activities: Activity[] = [
   {
-    image:
-      'https://images.pexels.com/photos/7652055/pexels-photo-7652055.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    image: '/images/activity_seminar.webp',
     category: '세미나 및 강연',
   },
   {
-    image:
-      'https://images.pexels.com/photos/7652188/pexels-photo-7652188.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    image: '/images/activity_training.webp',
     category: '기업 및 기관 교육',
   },
   {
-    image:
-      'https://images.pexels.com/photos/7651968/pexels-photo-7651968.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    image: '/images/activity_coaching.webp',
     category: '코칭 및 멘토링',
   },
   {
-    image:
-      'https://images.pexels.com/photos/8554090/pexels-photo-8554090.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=500',
+    image: '/images/activity_content.webp',
     category: '교육 콘텐츠 및 자체 개발 자료',
   },
 ];
