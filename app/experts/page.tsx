@@ -1,12 +1,9 @@
-import { getExperts } from '@/data/experts';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import ExpertsGrid from './experts-grid';
 
 export default async function ExpertsPage() {
-  const data = await getExperts();
-
   return (
     <>
       <section className="experts-page">
@@ -25,7 +22,7 @@ export default async function ExpertsPage() {
             </p>
           </header>
           <Suspense>
-            <ExpertsGrid experts={data.items} />
+            <ExpertsGrid />
           </Suspense>
         </div>
       </section>

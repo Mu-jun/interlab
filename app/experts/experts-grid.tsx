@@ -1,16 +1,12 @@
-import { Expert } from '@/data/experts';
+import { getExperts } from '@/data/experts';
 import { toDriveImageUrl } from '@/utils/image';
 
-type ExpertGridProps = {
-  experts: Expert[];
-};
-
-export default function ExpertsGrid({ experts }: ExpertGridProps) {
-  console.log('experts', experts);
+export default async function ExpertsGrid() {
+  const data = await getExperts();
 
   return (
     <div className="experts-grid">
-      {experts.map((expert) => {
+      {data.items.map((expert) => {
         return (
           <article className="expert-card" key={expert.name}>
             <div
