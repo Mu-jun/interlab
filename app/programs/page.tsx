@@ -10,8 +10,7 @@ export const metadata: Metadata = {
 
 const corporatePrograms = [
   {
-    image:
-      'https://images.pexels.com/photos/7964421/pexels-photo-7964421.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900',
+    image: '/images/program_executive.webp',
     label: 'EXECUTIVE COACHING',
     title: '리더십과 조직을 변화시키는 임원 코칭',
     paragraphs: [
@@ -29,8 +28,7 @@ const corporatePrograms = [
     target: '기업 임원, 대표, 조직 리더',
   },
   {
-    image:
-      'https://images.pexels.com/photos/7653473/pexels-photo-7653473.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900',
+    image: '/images/program_growth.webp',
     label: 'ORGANIZATIONAL GROWTH',
     title: '함께 일하는 방식을 바꾸는 조직 성장 교육',
     paragraphs: [
@@ -187,8 +185,7 @@ export default function ProgramsPage() {
               role="img"
               aria-label="INTERLAB FELLOWSHIP"
               style={{
-                backgroundImage:
-                  'url("https://images.pexels.com/photos/7989136/pexels-photo-7989136.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900")',
+                backgroundImage: 'url("/images/program_fellowship.webp")',
               }}
             />
             <div className="fellowship__lists">
