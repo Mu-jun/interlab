@@ -13,11 +13,12 @@ import type { CSSProperties } from 'react';
 // 첫 화면 배경 슬라이드. 장수를 바꾸면 globals.css의 hero-* 애니메이션 시간과 비율도 함께 바꾼다.
 // mobilePosition은 세로로 좁은 화면에서 인물이 보이도록 맞춘 가로 위치다.
 const heroSlides = [
-  { image: '/images/home_hero_1.webp', mobilePosition: '71%' },
+  { image: '/images/home_hero_1.webp', mobilePosition: '45%' },
   { image: '/images/home_hero_2.webp', mobilePosition: '76%' },
-  { image: '/images/home_hero_3.webp', mobilePosition: '67%' },
+  { image: '/images/home_hero_3.webp', mobilePosition: '35%' },
   { image: '/images/home_hero_4.webp', mobilePosition: '75%' },
-  { image: '/images/home_hero_5.webp', mobilePosition: '88%' },
+  { image: '/images/home_hero_5.webp', mobilePosition: '20%' },
+  { image: '/images/home_hero_6.webp', mobilePosition: '67%' },
 ];
 
 // 한 장에 6초. 첫 장은 페이드(1.5초)를 건너뛰고 바로 보이게 1.5초 당긴다.
