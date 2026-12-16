@@ -113,7 +113,7 @@ a {
 .hero {
   background-image: url('/images/home_hero_1.webp');
 }
-/* 첫 화면 배경 슬라이드: 5장 x 6초 = 30초. 1.5초 동안 다음 장이 이전 장 위로 겹치며 나타난다 */
+/* 첫 화면 배경 슬라이드: 6장 x 6초 = 36초. 1.5초 동안 다음 장이 이전 장 위로 겹치며 나타난다 */
 .hero__slides {
   position: absolute;
   inset: 0;
@@ -125,25 +125,25 @@ a {
   opacity: 0;
   background: center 48% / cover no-repeat;
   animation:
-    hero-fade 30s linear infinite,
-    hero-zoom 30s linear infinite;
+    hero-fade 36s linear infinite,
+    hero-zoom 36s linear infinite;
 }
 @keyframes hero-fade {
   0% {
     opacity: 0;
     z-index: 2;
   }
-  5%,
-  19.9% {
+  4.17%,
+  16.6% {
     opacity: 1;
     z-index: 2;
   }
-  20%,
-  25% {
+  16.67%,
+  20.83% {
     opacity: 1;
     z-index: 1;
   }
-  25.1%,
+  20.9%,
   100% {
     opacity: 0;
     z-index: 1;
@@ -153,7 +153,7 @@ a {
   0% {
     transform: scale(1);
   }
-  25%,
+  20.83%,
   100% {
     transform: scale(1.03);
   }
@@ -175,17 +175,17 @@ a {
   height: 8px;
   border-radius: 50%;
   background: #a9b5c3;
-  animation: hero-dot 30s linear infinite;
+  animation: hero-dot 36s linear infinite;
 }
 @keyframes hero-dot {
   0% {
     background: #a9b5c3;
   }
-  5%,
-  20% {
+  4.17%,
+  16.67% {
     background: var(--navy);
   }
-  25%,
+  20.83%,
   100% {
     background: #a9b5c3;
   }
@@ -468,7 +468,7 @@ a {
   }
   .hero {
     min-height: 720px;
-    background-position: 71% center;
+    background-position: 45% center;
   }
   .hero__slide {
     background-position: var(--mobile-position) center;
