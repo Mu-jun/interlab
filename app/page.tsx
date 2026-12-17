@@ -7,8 +7,64 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import { Metadata } from 'next';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
+
+export const metadata: Metadata = {
+  title: '인터랩(INTERLAB) | 더 나은 관계, 더 나은 성장',
+  description:
+    '인터랩(INTERLAB)은 개인과 조직의 성장을 돕는 커리어 코칭 브랜드입니다. 기업 임원 리더십 코칭, 조직 커뮤니케이션 교육, 청년 커리어 성장 프로그램을 통해 더 나은 관계와 성장을 설계합니다.',
+
+  keywords: [
+    '인터랩',
+    'INTERLAB',
+    '커리어 코칭',
+    '기업 교육',
+    '임원 코칭',
+    '리더십 코칭',
+    '조직 커뮤니케이션',
+    '조직문화 교육',
+    '직장인 코칭',
+    '취업 코칭',
+    '청년 커리어',
+    '인간관계 코칭',
+  ],
+
+  openGraph: {
+    title: '인터랩(INTERLAB) | 더 나은 관계, 더 나은 성장',
+    description:
+      '사람과 사람 사이의 소통과 관계를 이해하고, 개인과 조직의 성장을 설계합니다. 인터랩의 전문 코칭과 기업 교육 프로그램을 만나보세요.',
+    url: '/',
+    siteName: 'INTERLAB',
+    locale: 'ko_KR',
+    type: 'website',
+    images: [
+      {
+        url: '/images/opengraph-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'INTERLAB - Career Coaching & Growth',
+      },
+    ],
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: '인터랩(INTERLAB) | 더 나은 관계, 더 나은 성장',
+    description: '개인과 조직의 성장을 돕는 커리어 코칭 브랜드, 인터랩입니다.',
+    images: ['/images/opengraph-image.jpg'],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+};
 
 // 첫 화면 배경 슬라이드. 장수를 바꾸면 globals.css의 hero-* 애니메이션 시간과 비율도 함께 바꾼다.
 // mobilePosition은 세로로 좁은 화면에서 인물이 보이도록 맞춘 가로 위치다.
