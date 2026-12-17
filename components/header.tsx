@@ -49,14 +49,17 @@ export function Header() {
           ))}
           <Link
             className="header-cta header-cta--mobile"
-            href="/contact#apply"
+            href="http://pf.kakao.com/_xmzbDX/chat"
             onClick={() => setOpen(false)}
           >
-            상담하기 <ArrowRight size={17} />
+            카톡 상담하기 <ArrowRight size={17} />
           </Link>
         </nav>
-        <Link className="header-cta header-cta--desktop" href="/contact#apply">
-          상담하기 <ArrowRight size={17} />
+        <Link
+          className="header-cta header-cta--desktop"
+          href="http://pf.kakao.com/_xmzbDX/chat"
+        >
+          카톡 상담하기 <ArrowRight size={17} />
         </Link>
       </div>
     </header>
