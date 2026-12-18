@@ -1316,3 +1316,38 @@ a {
     transform: translateY(-2px);
   }
 }
+
+/* Button Disabled State */
+button:disabled,
+button[disabled],
+.button:disabled,
+.button[aria-disabled='true'] {
+  background-color: #cbd3dc;
+  color: #8793a1;
+  border-color: #cbd3dc;
+  cursor: not-allowed;
+  opacity: 0.65;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Disabled Button Hover */
+button:disabled:hover,
+button[disabled]:hover,
+.button:disabled:hover,
+.button[aria-disabled='true']:hover {
+  background-color: #cbd3dc;
+  color: #8793a1;
+  border-color: #cbd3dc;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Disabled Button Focus */
+button:disabled:focus,
+button[disabled]:focus,
+.button:disabled:focus {
+  outline: none;
+  box-shadow: none;
+}

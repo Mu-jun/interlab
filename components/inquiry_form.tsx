@@ -1,5 +1,6 @@
 'use client';
 
+import { postContact, PostField } from '@/data/contact';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, type SubmitEvent } from 'react';
@@ -103,7 +104,7 @@ const forms: Record<
 function FieldInput({ field, id }: { field: Field; id: string }) {
   const common = {
     id,
-    name: field.name,
+    name: id,
     required: !field.optional,
   };
   if (field.type === 'textarea') return <textarea {...common} rows={5} />;
@@ -129,21 +130,48 @@ function FieldInput({ field, id }: { field: Field; id: string }) {
 }
 
 function FormBody({ type, hidden }: { type: string; hidden: boolean }) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const form = forms[type];
 
   // 접수 기능(메일 발송이나 저장)이 아직 없다. 연결할 때 이 함수를 바꾼다.
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    setIsSubmitting(true);
+
+    try {
+      event.preventDefault();
+      const body: PostField[] = [];
+      form.fields.forEach((field) => {
+        const input = document.getElementById(
+          `${type}-${field.name}`,
+        ) as HTMLInputElement | null;
+        body.push({
+          key: field.name,
+          name: field.label,
+          value: input?.value || '',
+        });
+      });
+
+      await postContact(type, body);
+    } finally {
+      setIsSubmitting(false);
+    }
+
+    alert('문의가 접수되었습니다.');
   }
 
   return (
-    <form className="inquiry-form" hidden={hidden} onSubmit={handleSubmit}>
+    <form
+      id={`${type}-form`}
+      className="inquiry-form"
+      hidden={hidden}
+      onSubmit={handleSubmit}
+    >
       <h3>{form.title}</h3>
       <div className="inquiry-form__fields">
         {form.fields.map((field) => (
           <div
             className={field.type === 'textarea' ? 'is-wide' : undefined}
-            key={field.name}
+            key={`${type}-${field.name}`}
           >
             <label htmlFor={`${type}-${field.name}`}>
               {field.label}
@@ -163,8 +191,15 @@ function FormBody({ type, hidden }: { type: string; hidden: boolean }) {
           </small>
         </span>
       </label>
-      <button className="button button--light" type="submit">
+      <button
+        className="button button--light"
+        type="submit"
+        disabled={isSubmitting}
+      >
         {form.submit}
+        {isSubmitting && (
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
+        )}
       </button>
     </form>
   );
