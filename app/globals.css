@@ -190,6 +190,12 @@ a {
     background: #a9b5c3;
   }
 }
+@media (width < 500) {
+  .hero__controls {
+    display: none;
+  }
+}
+
 .hero__pause {
   position: relative;
   width: 36px;
