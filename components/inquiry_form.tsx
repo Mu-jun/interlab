@@ -135,12 +135,13 @@ function FormBody({ type, hidden }: { type: string; hidden: boolean }) {
 
   // 접수 기능(메일 발송이나 저장)이 아직 없다. 연결할 때 이 함수를 바꾼다.
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
     setIsSubmitting(true);
 
     try {
-      event.preventDefault();
       const body: PostField[] = [];
-      form.fields.forEach((field) => {
+      for (const field of form.fields) {
         const input = document.getElementById(
           `${type}-${field.name}`,
         ) as HTMLInputElement | null;
@@ -149,14 +150,20 @@ function FormBody({ type, hidden }: { type: string; hidden: boolean }) {
           name: field.label,
           value: input?.value || '',
         });
-      });
+      }
 
       await postContact(type, body);
+    } catch (error) {
+      console.error(error);
+      alert('문의 접수에 실패했습니다. 다시 시도해 주세요.');
+      return;
     } finally {
       setIsSubmitting(false);
     }
 
     alert('문의가 접수되었습니다.');
+
+    location.reload();
   }
 
   return (
