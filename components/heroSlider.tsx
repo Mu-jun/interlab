@@ -121,17 +121,6 @@ export default function HeroSlider() {
           <br />
           결국 사람입니다.
         </h1>
-        <p className="hero__subheading">
-          사람을 이해하고, 관계를 연결하며,
-          <br className="desktop-break" /> 성장을 설계합니다.
-        </p>
-        <p className="hero__description">
-          인터랩은 일과 관계 속에서 마주하는 소통의 어려움을 이해하고,
-          <br className="desktop-break" />
-          개인과 조직이 더 나은 방향으로 성장할 수 있도록 돕는
-          <br className="desktop-break" />
-          커리어 코칭 브랜드입니다.
-        </p>
         <div className="hero__actions">
           <Link className="button button--light" href="/programs">
             프로그램 살펴보기 <ArrowRight size={17} />
